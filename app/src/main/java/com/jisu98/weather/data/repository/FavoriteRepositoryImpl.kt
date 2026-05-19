@@ -6,9 +6,9 @@ import com.google.gson.reflect.TypeToken
 import com.jisu98.weather.domain.model.City
 import com.jisu98.weather.domain.repository.FavoriteRepository
 import androidx.core.content.edit
+import javax.inject.Inject
 
-// TODO: AppModule에서 @Singleton + @Inject constructor로 연결 (@ApplicationContext로 SharedPreferences 주입)
-class FavoriteRepositoryImpl(
+class FavoriteRepositoryImpl @Inject constructor(
     private val prefs: SharedPreferences,
     private val gson: Gson,
 ) : FavoriteRepository {

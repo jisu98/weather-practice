@@ -4,9 +4,9 @@ import com.jisu98.weather.data.remote.api.GeocodingApiService
 import com.jisu98.weather.data.remote.dto.GeocodingResponseDto
 import com.jisu98.weather.domain.model.City
 import com.jisu98.weather.domain.repository.CityRepository
+import javax.inject.Inject
 
-// TODO: AppModule에서 @Singleton + @Inject constructor로 연결
-class CityRepositoryImpl(
+class CityRepositoryImpl @Inject constructor(
     private val api: GeocodingApiService,
 ) : CityRepository {
     override suspend fun searchCities(name: String): Result<List<City>> = try {

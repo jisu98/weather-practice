@@ -10,13 +10,14 @@ import com.jisu98.weather.domain.model.CurrentWeather
 import com.jisu98.weather.domain.model.DailyForecast
 import com.jisu98.weather.domain.model.HourlyForecast
 import com.jisu98.weather.domain.repository.WeatherRepository
+import javax.inject.Inject
+import javax.inject.Named
 
-// TODO: AppModule에서 @Singleton + @Inject constructor로 연결
-class WeatherRepositoryImpl(
+class WeatherRepositoryImpl @Inject constructor(
     private val api: WeatherApiService,
-    private val currentCache: WeatherMemoryCache<CurrentWeather>,
-    private val hourlyCache: WeatherMemoryCache<List<HourlyForecast>>,
-    private val dailyCache: WeatherMemoryCache<List<DailyForecast>>,
+    @field:Named("current") private val currentCache: WeatherMemoryCache<CurrentWeather>,
+    @field:Named("hourly") private val hourlyCache: WeatherMemoryCache<List<HourlyForecast>>,
+    @field:Named("daily") private val dailyCache: WeatherMemoryCache<List<DailyForecast>>,
 ) : WeatherRepository {
     override suspend fun getCurrentWeather(lat: Double, lon: Double): Result<CurrentWeather> {
         val key = WeatherMemoryCache.cacheKey(lat, lon)
