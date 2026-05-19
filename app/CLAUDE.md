@@ -274,6 +274,8 @@ sealed interface WeatherError {
 
 - 커버리지 목표: **domain + presentation 레이어 70% 이상** (Jacoco)
 - 테스트 파일 위치: `src/test/` (유닛), `src/androidTest/` (UI — 최소화)
+- 테스트 함수명은 영어로 작성한다
+- Given-When-Then 구조로 작성한다
 - **반드시 테스트해야 할 항목**:
     - [ ] `GetWeatherUseCase` — 캐시 히트 / 미스 / 만료 폴백
     - [ ] `WeatherViewModel` — Intent → UiState 전환 (로딩/성공/실패/캐시)
@@ -283,15 +285,17 @@ sealed interface WeatherError {
     - [ ] `ManageFavoriteUseCase` — 추가/삭제/중복 방지
 
 ```kotlin
-// ViewModel 테스트 기본 패턴
 @Test
-fun `날씨 로딩 성공 시 UiState가 올바르게 업데이트된다`() = runTest {
+fun `given valid location, when load weather succeeds, then uiState reflects weather data`() = runTest {
+    // given
     val fakeUseCase = mockk<GetWeatherUseCase>()
     coEvery { fakeUseCase(...) } returns Result.success(fakeWeatherData)
     val viewModel = WeatherViewModel(fakeUseCase, ...)
-    
+
+    // when
     viewModel.onIntent(WeatherContract.Intent.LoadWeather(lat, lon))
-    
+
+    // then
     viewModel.uiState.test {
         assertEquals(false, awaitItem().isLoading)
         assertEquals(fakeWeatherData, awaitItem().currentWeather)
@@ -337,6 +341,11 @@ Chat과 Code 양쪽에서 작업할 때 컨텍스트 동기화 기준점으로 �
 ```kotlin
 // TODO: WeatherRepositoryImpl 구현 후 연결
 ```
+
+- 코드 블록 시작 시 첫 줄에 빈 줄을 넣지 않는다
+- 함수 내 논리적 단계 사이에 빈 줄로 구분한다. 단, 한 줄짜리 단순 반환은 빈 줄 없이 붙여 쓴다
+- `return` / `Result.success` / `Result.failure` 등 반환문 앞에는 빈 줄을 넣는다. 단, 함수 전체가 반환문 한 줄인 경우는 제외한다
+- 연속된 `val` / `var` 선언은 붙여 쓰고, 마지막 선언 뒤에 빈 줄을 넣는다
 
 ---
 
