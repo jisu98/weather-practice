@@ -13,3 +13,23 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Build outputs
+*.apk
+*.aab
+*.aar
+
+# Signing
+*.keystore
+*.jks
+keystore.properties
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Output
+out/
